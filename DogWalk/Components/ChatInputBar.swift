@@ -4,13 +4,26 @@ import SwiftUI
 struct ChatInputBar: View {
     @Binding var text: String
     var onSend: () -> Void
+    var onPickPhoto: (() -> Void)? = nil
+    var onShareLocation: (() -> Void)? = nil
+
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: "paperclip")
-                .padding(10)
-                .background(Color.white)
-                .clipShape(Circle())
-                .overlay { Circle().stroke(Color.cardStroke, lineWidth: 1) }
+            Menu {
+                Button(action: { onPickPhoto?() }) {
+                    Label("Photo", systemImage: "photo")
+                }
+                Button(action: { onShareLocation?() }) {
+                    Label("Location", systemImage: "mappin.and.ellipse")
+                }
+            } label: {
+                Image(systemName: "paperclip")
+                    .padding(10)
+                    .background(Color.white)
+                    .clipShape(Circle())
+                    .overlay { Circle().stroke(Color.cardStroke, lineWidth: 1) }
+            }
+            .menuStyle(.automatic)
 
             TextField("Type a message…", text: $text, axis: .vertical)
                 .textFieldStyle(.plain)

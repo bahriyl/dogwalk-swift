@@ -232,7 +232,7 @@ private extension AuthService {
 #if targetEnvironment(simulator)
         return "http://127.0.0.1:5000/api"
 #else
-        return "http://172.20.10.4:5000/api"
+        return "https://dogwalk-flask-lqo9m.ondigitalocean.app/api"
 #endif
     }
 }
